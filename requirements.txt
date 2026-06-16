@@ -1,0 +1,10 @@
+numpy
+networkx
+matplotlib
+seaborn
+torch
+torchvision
+torch-geometric
+torch-sparse
+torch-geometric-autoscale
+ortools
