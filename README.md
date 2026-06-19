@@ -1,4 +1,4 @@
-# NFlow Dominating Set Experiments
+# Cooperation Dominating Set Experiments
 
 This repository contains a compact release of research code for graph neural network based dominating set experiments.
 
@@ -12,6 +12,7 @@ The two primary entry points are:
 ```text
 train.py              Main training entry point
 evaluate.py           Main evaluation entry point
+generate_data.py      Normal-scale data generation entry point
 models.py             GCN models used by training and evaluation
 utils.py              Dataset loading, preprocessing, and heuristic helpers
 graph_reduction.py    Graph reduction routines
@@ -55,6 +56,25 @@ Where `<graph_type>` is one of:
 Large datasets, generated checkpoints, logs, and temporary outputs are intentionally excluded from version control by `.gitignore`.
 
 This repository does not include datasets or trained checkpoints.
+
+## Data Generation
+
+Generate normal-scale data before training:
+
+```bash
+python generate_data.py \
+  --graph-kind gnm \
+  --output-root data/normal \
+  --start-idx 0 \
+  --num-graphs 20 \
+  --num-nodes 1000 \
+  --edge-rate 2
+```
+
+For `gnm`, `--edge-rate` means `num_edges = num_nodes * edge_rate`.
+For `ba`, `--edge-rate` is the Barabasi-Albert attachment parameter.
+
+The label generation step solves exact dominating-set subproblems and can be slow for large graphs.
 
 ## Training
 
